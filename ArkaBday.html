@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#10071f">
+  <title>تولدت مبارک آرکا 💜</title>
+  <style>
+    :root {
+      --violet: #a855f7;
+      --violet-light: #e9d5ff;
+      --pink: #f0abfc;
+      --deep: #080411;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { width: 100%; min-height: 100%; overflow: hidden; }
+    body {
+      min-height: 100vh;
+      min-height: 100dvh;
+      background:
+        radial-gradient(ellipse at 50% 32%, rgba(107, 33, 168, .35), transparent 48%),
+        radial-gradient(ellipse at 12% 80%, rgba(88, 28, 135, .23), transparent 42%),
+        radial-gradient(ellipse at 92% 18%, rgba(147, 51, 234, .2), transparent 38%),
+        linear-gradient(160deg, #090313 0%, #160827 48%, #080411 100%);
+      color: #fff;
+      font-family: Tahoma, sans-serif;
+      -webkit-text-size-adjust: 100%;
+      touch-action: manipulation;
+    }
+
+    /* پس‌زمینه‌ی تصویری عمودی؛ روی نمایشگر عریض بدون کشیدگی وسط‌چین می‌شود */
+    .background-image-layer {
+      position: fixed; inset: 0; z-index: 0; pointer-events: none;
+      background-position: center center; background-repeat: no-repeat;
+      background-size: auto 100%; opacity: .88;
+    }
+    .space, .balloon-layer, .confetti-layer {
+      position: fixed; inset: 0; pointer-events: none; overflow: hidden;
+    }
+    .space { z-index: 1; }
+    .balloon-layer { z-index: 1; }
+    .confetti-layer { z-index: 8; }
+    .space::before, .space::after {
+      content: ""; position: absolute; inset: -20%;
+      background-image:
+        radial-gradient(2px 2px at 12% 22%, #fff 50%, transparent 60%),
+        radial-gradient(1.5px 1.5px at 78% 16%, #ead5ff 50%, transparent 60%),
+        radial-gradient(2px 2px at 62% 72%, #fff 50%, transparent 60%),
+        radial-gradient(1px 1px at 32% 84%, #fff 50%, transparent 60%),
+        radial-gradient(1.5px 1.5px at 90% 58%, #e9d5ff 50%, transparent 60%),
+        radial-gradient(1px 1px at 44% 42%, #fff 50%, transparent 60%);
+      background-size: 290px 260px;
+      opacity: .7;
+      animation: starDrift 38s linear infinite;
+    }
+    .space::after { transform: scale(1.35); opacity: .35; animation-duration: 58s; animation-direction: reverse; }
+    @keyframes starDrift { to { translate: 4% -5%; } }
+
+    .twinkle {
+      position: absolute; width: 3px; height: 3px; border-radius: 50%;
+      background: #fff; box-shadow: 0 0 8px 2px #c084fc;
+      animation: twinkle 2.5s ease-in-out infinite alternate;
+    }
+    @keyframes twinkle { from { opacity: .15; transform: scale(.65); } to { opacity: 1; transform: scale(1.5); } }
+
+    /* بادکنک‌های شناور */
+    .balloon {
+      position: absolute; bottom: -100px; font-size: clamp(25px, 7vw, 42px);
+      filter: drop-shadow(0 0 12px rgba(192, 132, 252, .38));
+      animation: balloonRise linear infinite;
+      opacity: .82;
+    }
+    @keyframes balloonRise {
+      0% { transform: translate3d(0, 0, 0) rotate(-8deg); }
+      50% { transform: translate3d(18px, -58vh, 0) rotate(8deg); }
+      100% { transform: translate3d(-12px, -125vh, 0) rotate(-5deg); }
+    }
+
+    .container {
+      position: fixed; inset: 0; z-index: 3; overflow: hidden;
+      padding-top: env(safe-area-inset-top);
+      padding-bottom: env(safe-area-inset-bottom);
+      pointer-events: none;
+    }
+
+    /* تیتر با افکت گلیچ */
+    .hero {
+      position: absolute; top: max(14px, env(safe-area-inset-top)); left: 50%;
+      transform: translateX(-50%); width: min(94vw, 560px); text-align: center;
+      z-index: 5; pointer-events: none;
+    }
+    .eyebrow {
+      color: #d8b4fe; letter-spacing: .22em; font-size: clamp(10px, 2.8vw, 13px);
+      font-weight: bold; text-shadow: 0 0 12px #a855f7;
+      direction: ltr;
+    }
+    .glitch {
+      position: relative; display: inline-block; margin-top: 5px;
+      color: #fff; font-size: clamp(23px, 6.7vw, 36px); font-weight: 900;
+      text-shadow: 0 0 8px #c084fc, 0 0 22px #9333ea, 0 0 38px #7e22ce;
+      animation: titlePulse 3s ease-in-out infinite;
+    }
+    .glitch::before, .glitch::after {
+      content: attr(data-text); position: absolute; inset: 0; overflow: hidden;
+      opacity: .5; pointer-events: none;
+    }
+    .glitch::before { color: #f0abfc; transform: translate(1px, -1px); clip-path: inset(0 0 58% 0); animation: glitchA 4s infinite steps(1); }
+    .glitch::after { color: #67e8f9; transform: translate(-1px, 1px); clip-path: inset(58% 0 0 0); animation: glitchB 3.5s infinite steps(1); }
+    @keyframes glitchA { 0%, 91%, 100% { transform: translate(1px, -1px); } 92% { transform: translate(-3px, 1px); } 94% { transform: translate(2px, 0); } }
+    @keyframes glitchB { 0%, 87%, 100% { transform: translate(-1px, 1px); } 88% { transform: translate(3px, -1px); } 90% { transform: translate(-2px, 0); } }
+    @keyframes titlePulse { 50% { text-shadow: 0 0 12px #c084fc, 0 0 32px #9333ea, 0 0 52px #7e22ce; } }
+
+    .age-card {
+      display: inline-flex; align-items: center; gap: 10px; margin-top: 8px;
+      padding: 7px 15px; border: 1px solid rgba(216, 180, 254, .35);
+      border-radius: 999px; background: rgba(31, 12, 50, .58);
+      box-shadow: 0 0 22px rgba(168, 85, 247, .18), inset 0 0 18px rgba(192, 132, 252, .07);
+      backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+    }
+    .age-number {
+      direction: ltr; font-size: clamp(27px, 7vw, 38px); line-height: 1;
+      font-weight: 900; color: #f3e8ff;
+      text-shadow: 0 0 9px #c084fc, 0 0 22px #9333ea;
+      font-variant-numeric: tabular-nums;
+    }
+    .age-label { color: #e9d5ff; font-size: clamp(11px, 3vw, 14px); font-weight: bold; }
+
+    /* پیام‌های شناور */
+    .text {
+      position: absolute; bottom: -110px; max-width: 92vw; padding: 0 7px;
+      color: #e9d5ff; font-size: clamp(15px, 4vw, 24px); line-height: 1.75;
+      font-weight: bold; text-align: center; direction: rtl; unicode-bidi: plaintext;
+      overflow-wrap: anywhere;
+      text-shadow: 0 0 5px #c084fc, 0 0 12px #a855f7, 0 0 24px #9333ea, 0 0 42px #7e22ce;
+      animation: float linear forwards; will-change: transform, opacity;
+    }
+    @keyframes float {
+      0% { transform: translateY(0); opacity: 0; }
+      10% { opacity: 1; }
+      88% { opacity: 1; }
+      100% { transform: translateY(-125vh); opacity: 0; }
+    }
+
+    /* کیک تعاملی */
+    .cake-area {
+      position: absolute; z-index: 6; left: 50%; bottom: calc(91px + env(safe-area-inset-bottom));
+      transform: translateX(-50%); display: flex; flex-direction: column; align-items: center;
+      gap: 6px; pointer-events: auto;
+    }
+    .cake-button {
+      position: relative; width: 116px; height: 105px; border: 1px solid rgba(233, 213, 255, .36);
+      border-radius: 24px; background: linear-gradient(145deg, rgba(76, 29, 110, .82), rgba(29, 12, 48, .85));
+      box-shadow: 0 0 26px rgba(168, 85, 247, .25), inset 0 0 20px rgba(216, 180, 254, .08);
+      backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+      display: flex; align-items: center; justify-content: center; cursor: pointer;
+      -webkit-tap-highlight-color: transparent; transition: transform .2s, box-shadow .2s;
+    }
+    .cake-button:active { transform: scale(.94); }
+    .cake-emoji { font-size: 62px; line-height: 1; filter: drop-shadow(0 0 12px rgba(240, 171, 252, .45)); }
+    .cake-image {
+      width: 88px; height: 88px; object-fit: contain;
+      filter: drop-shadow(0 0 12px rgba(240, 171, 252, .5));
+      transition: filter .25s, transform .25s;
+    }
+    .cake-image[hidden] { display: none; }
+    .cake-image.cake-extinguished { filter: grayscale(.28) brightness(.82) drop-shadow(0 0 10px rgba(192, 132, 252, .35)); transform: rotate(-3deg) scale(.96); }
+    .cake-sparkle { position: absolute; top: 8px; right: 12px; font-size: 14px; animation: twinkle 1.5s infinite alternate; }
+    .cake-hint {
+      color: #f3e8ff; font-size: 11px; font-weight: bold; white-space: nowrap;
+      text-shadow: 0 0 10px #a855f7; background: rgba(17, 7, 29, .6);
+      padding: 5px 10px; border-radius: 20px;
+    }
+
+    /* کنترل موزیک */
+    .music-dock {
+      position: absolute; z-index: 7; left: 50%; bottom: max(16px, env(safe-area-inset-bottom));
+      transform: translateX(-50%); pointer-events: auto;
+    }
+    .music-button {
+      border: 1px solid rgba(233, 213, 255, .5); border-radius: 999px;
+      color: #fff; background: linear-gradient(135deg, #9333ea, #6b21a8);
+      box-shadow: 0 0 22px rgba(168, 85, 247, .38), inset 0 1px rgba(255,255,255,.2);
+      padding: 11px 20px; min-height: 44px; font: bold 13px Tahoma, sans-serif;
+      cursor: pointer; white-space: nowrap; -webkit-tap-highlight-color: transparent;
+    }
+    .music-button:active { transform: scale(.97); }
+
+    .confetti-piece {
+      position: absolute; top: -42px; width: 30px; height: 30px; opacity: .98;
+      display: flex; align-items: center; justify-content: center;
+      animation: confettiFall linear forwards; border-radius: 50%;
+      filter: drop-shadow(0 0 7px rgba(216, 180, 254, .55));
+      font-size: 22px;
+    }
+    .confetti-piece img { width: 100%; height: 100%; object-fit: contain; }
+    @keyframes confettiFall {
+      to { transform: translate3d(var(--drift), 110vh, 0) rotate(760deg); opacity: .1; }
+    }
+
+    /* تصویر کوچک شخصیت‌ها در پایین صفحه */
+    .bottom-characters {
+      position: fixed; z-index: 2; right: max(12px, env(safe-area-inset-right));
+      bottom: calc(68px + env(safe-area-inset-bottom)); width: clamp(64px, 13vw, 112px);
+      max-height: 100px; object-fit: contain; pointer-events: none;
+      filter: drop-shadow(0 0 9px rgba(192, 132, 252, .35)); opacity: .92;
+    }
+    .bottom-characters[hidden] { display: none; }
+
+    /* ساعت شنیِ ۱۶ فریمی */
+    .hourglass-sprite {
+      display: inline-flex; flex: 0 0 44px; width: 44px; height: 62px;
+      align-items: center; justify-content: center; overflow: hidden;
+      border-radius: 9px; font-size: 29px; line-height: 1;
+      background-repeat: no-repeat;
+      filter: drop-shadow(0 0 8px rgba(192, 132, 252, .55));
+    }
+
+    .toast {
+      position: absolute; z-index: 10; top: 43%; left: 50%; transform: translate(-50%, -50%) scale(.8);
+      width: min(86vw, 340px); padding: 15px 18px; border-radius: 18px;
+      color: white; text-align: center; font-weight: bold; line-height: 1.8;
+      background: rgba(49, 18, 75, .9); border: 1px solid rgba(233, 213, 255, .48);
+      box-shadow: 0 0 35px rgba(168, 85, 247, .5); opacity: 0; pointer-events: none;
+      transition: opacity .25s, transform .25s; backdrop-filter: blur(10px);
+    }
+    .toast.show { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+
+
+    /* دکمه ورود به بازی */
+    .game-launcher {
+      display: block; margin: 8px auto 0; pointer-events: auto;
+      padding: 8px 15px; min-height: 36px; border-radius: 999px;
+      border: 1px solid rgba(233, 213, 255, .48);
+      color: #fff; font: bold 12px Tahoma, sans-serif;
+      background: linear-gradient(135deg, rgba(147, 51, 234, .9), rgba(91, 33, 182, .92));
+      box-shadow: 0 0 18px rgba(168, 85, 247, .3), inset 0 1px rgba(255,255,255,.2);
+      cursor: pointer; -webkit-tap-highlight-color: transparent;
+    }
+    .game-launcher:active, .game-start:active, .game-close:active { transform: scale(.97); }
+
+    /* پنجره بازی شکار کیک */
+    .game-overlay {
+      position: fixed; inset: 0; z-index: 30; display: flex; align-items: center;
+      justify-content: center; padding: max(12px, env(safe-area-inset-top)) 12px max(12px, env(safe-area-inset-bottom));
+      background: rgba(5, 1, 13, .86); backdrop-filter: blur(13px); -webkit-backdrop-filter: blur(13px);
+      pointer-events: auto; touch-action: manipulation;
+    }
+    .game-overlay[hidden] { display: none !important; }
+    .game-card {
+      width: min(94vw, 460px); height: min(680px, 88dvh); min-height: 470px;
+      display: flex; flex-direction: column; gap: 10px; padding: 17px;
+      border-radius: 25px; border: 1px solid rgba(216, 180, 254, .42);
+      background: radial-gradient(ellipse at 50% 0%, rgba(147, 51, 234, .27), transparent 55%),
+                  linear-gradient(155deg, rgba(38, 13, 61, .98), rgba(13, 5, 25, .98));
+      box-shadow: 0 0 45px rgba(147, 51, 234, .3), inset 0 0 25px rgba(216, 180, 254, .06);
+      overflow: hidden; pointer-events: auto;
+    }
+    .game-topline { display: flex; justify-content: space-between; gap: 8px; direction: rtl; }
+    .game-chip {
+      padding: 7px 12px; border-radius: 999px; color: #f3e8ff; font-size: 12px;
+      background: rgba(168, 85, 247, .17); border: 1px solid rgba(216, 180, 254, .25);
+    }
+    .game-chip b { color: #fff; font-size: 15px; margin-right: 3px; }
+    .game-title { text-align: center; color: #fff; font-size: clamp(22px, 6vw, 29px); text-shadow: 0 0 15px #a855f7; }
+    .game-description { min-height: 42px; text-align: center; color: #e9d5ff; font-size: 12px; line-height: 1.8; }
+    .game-arena {
+      position: relative; flex: 1; min-height: 230px; overflow: hidden; isolation: isolate;
+      border-radius: 19px; border: 1px solid rgba(216, 180, 254, .28);
+      background:
+        radial-gradient(circle at 20% 20%, rgba(192, 132, 252, .17), transparent 27%),
+        radial-gradient(circle at 80% 75%, rgba(147, 51, 234, .2), transparent 31%),
+        rgba(8, 2, 19, .48);
+      touch-action: manipulation; pointer-events: auto;
+    }
+    .arena-star { position: absolute; color: #e9d5ff; opacity: .7; text-shadow: 0 0 10px #c084fc; pointer-events: none; }
+    .star-one { top: 18%; left: 16%; font-size: 19px; }
+    .star-two { top: 58%; right: 12%; font-size: 24px; }
+    .star-three { bottom: 12%; left: 35%; font-size: 14px; }
+    .falling-cake {
+      position: absolute; z-index: 2; top: -58px; width: 54px; height: 54px;
+      display: flex; align-items: center; justify-content: center;
+      padding: 0; border: 0; background: transparent;
+      font-size: clamp(34px, 10vw, 45px); line-height: 1; cursor: pointer;
+      filter: drop-shadow(0 0 10px rgba(216, 180, 254, .65));
+      animation: cakeDrop var(--fall-duration, 2.7s) linear forwards;
+      -webkit-tap-highlight-color: transparent; touch-action: manipulation; pointer-events: auto;
+    }
+    .falling-cake img { display: block; width: 48px; height: 48px; object-fit: contain; pointer-events: none; }
+    .falling-cake:active { transform: scale(1.3); }
+    @keyframes cakeDrop { to { top: calc(100% + 65px); transform: rotate(22deg); } }
+    .game-actions { display: flex; justify-content: center; gap: 9px; pointer-events: auto; }
+    .game-start, .game-close {
+      pointer-events: auto;
+      min-height: 43px; padding: 10px 18px; border-radius: 999px; cursor: pointer;
+      font: bold 13px Tahoma, sans-serif; -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation; pointer-events: auto;
+    }
+    .game-start {
+      color: #fff; border: 1px solid rgba(233, 213, 255, .52);
+      background: linear-gradient(135deg, #9333ea, #6b21a8); box-shadow: 0 0 18px rgba(168, 85, 247, .3);
+    }
+    .game-close { color: #e9d5ff; border: 1px solid rgba(216, 180, 254, .3); background: rgba(255,255,255,.06); }
+    .game-footnote { min-height: 18px; color: #c4b5fd; text-align: center; font-size: 10px; line-height: 1.7; }
+
+    @media (max-width: 700px) {
+      .background-image-layer { background-size: cover; background-position: center center; }
+    }
+    @media (max-width: 380px) {
+      .hero { top: max(10px, env(safe-area-inset-top)); }
+      .cake-area { bottom: calc(84px + env(safe-area-inset-bottom)); }
+      .cake-button { width: 100px; height: 92px; }
+      .cake-emoji { font-size: 54px; }
+      .music-button { padding: 10px 16px; font-size: 12px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="background-image-layer" id="backgroundImageLayer" aria-hidden="true"></div>
+  <div class="space" id="space" aria-hidden="true"></div>
+  <div class="balloon-layer" id="balloons" aria-hidden="true"></div>
+  <div class="confetti-layer" id="confetti" aria-hidden="true"></div>
+  <img class="bottom-characters" id="bottomCharacters" src="images/bottom-characters.png" alt="" hidden>
+
+  <main class="container" id="container" aria-label="پیام‌های تبریک تولد آرکا">
+    <header class="hero">
+      <h1 class="glitch" data-text="نولدت مبارکرتکاک ارااکککک">نولدت مبارکرتکاک ارااکککک</h1>
+      <div class="age-card" aria-label="آرکا وارد شانزده سالگی شد">
+        <span class="hourglass-sprite" id="hourglassSprite" aria-label="ساعت شنی">⏳</span>
+        <span class="age-number" id="ageNumber">۰</span>
+        <span class="age-label">سالگی مبارک! 💜</span>
+      </div>
+      <button class="game-launcher" id="openGameButton" type="button">کثکشکار😈</button>
+    </header>
+
+    <section class="cake-area" aria-label="کیک تولد تعاملی">
+      <button class="cake-button" id="cakeButton" type="button" aria-label="بزن رو این بی ناموسو خاموش کن">
+        <span class="cake-sparkle">✦</span>
+        <img class="cake-image" id="cakeImage" src="images/cake.png" alt="" hidden>
+        <span class="cake-emoji" id="cakeEmoji">🎂</span>
+      </button>
+      <div class="cake-hint" id="cakeHint">بزن رو این بی ناموسو خاموش کن</div>
+    </section>
+
+    <div class="music-dock">
+      <button class="music-button" id="musicButton" type="button">پخس اخنگ تولدت مبالکک 🎵</button>
+    </div>
+    <section class="game-overlay" id="gameOverlay" hidden aria-label="کثکشکار">
+      <div class="game-card" role="dialog" aria-modal="true" aria-labelledby="gameTitle">
+        <div class="game-topline">
+          <span class="game-chip">امتیاز: <b id="gameScore">۰</b></span>
+          <span class="game-chip">زمان: <b id="gameTime">۲۰</b></span>
+        </div>
+        <h2 class="game-title" id="gameTitle">کثکشکار😈</h2>
+        <p class="game-description" id="gameDescription">توی لک تریلیون خرلیون ویسلیون کثکشکار کن😈😈</p>
+        <div class="game-arena" id="gameArena" aria-label="محدوده بازی؛ روی کیک‌ها بزن">
+          <span class="arena-star star-one">✦</span>
+          <span class="arena-star star-two">✧</span>
+          <span class="arena-star star-three">✦</span>
+        </div>
+        <div class="game-actions">
+          <button class="game-start" id="startGameButton" type="button">دکمه بی ناموسی</button>
+          <button class="game-close" id="closeGameButton" type="button">بی غیرت</button>
+        </div>
+        <p class="game-footnote" id="gameFootnote">بزن رو کیکا، امتیاز جمع کن😈</p>
+      </div>
+    </section>
+
+    <div class="toast" id="toast" role="status" aria-live="polite">۱۶ سالگیت مبارک آرکاااا! 🎉💜</div>
+  </main>
+
+  <script>
+    const container = document.getElementById("container");
+    const space = document.getElementById("space");
+    const balloonLayer = document.getElementById("balloons");
+    const confettiLayer = document.getElementById("confetti");
+    const cakeButton = document.getElementById("cakeButton");
+    const cakeEmoji = document.getElementById("cakeEmoji");
+    const cakeImage = document.getElementById("cakeImage");
+    const hourglassSprite = document.getElementById("hourglassSprite");
+    const backgroundImageLayer = document.getElementById("backgroundImageLayer");
+    const bottomCharacters = document.getElementById("bottomCharacters");
+    const cakeHint = document.getElementById("cakeHint");
+    const toast = document.getElementById("toast");
+    const musicButton = document.getElementById("musicButton");
+    const ageNumber = document.getElementById("ageNumber");
+    const openGameButton = document.getElementById("openGameButton");
+    const gameOverlay = document.getElementById("gameOverlay");
+    const gameArena = document.getElementById("gameArena");
+    const gameScoreLabel = document.getElementById("gameScore");
+    const gameTimeLabel = document.getElementById("gameTime");
+    const gameDescription = document.getElementById("gameDescription");
+    const gameFootnote = document.getElementById("gameFootnote");
+    const startGameButton = document.getElementById("startGameButton");
+    const closeGameButton = document.getElementById("closeGameButton");
+
+    // بارگذاری پس‌زمینه با پشتیبانی از هر دو پسوند JPG و PNG
+    function tryLocalImages(paths, onSuccess, onFailure) {
+      let index = 0;
+      const attempt = () => {
+        if (index >= paths.length) { if (onFailure) onFailure(); return; }
+        const path = paths[index++];
+        const image = new Image();
+        image.onload = () => onSuccess(path, image);
+        image.onerror = attempt;
+        image.src = path;
+      };
+      attempt();
+    }
+    tryLocalImages(["images/background.jpg", "images/background.png"], path => {
+      backgroundImageLayer.style.backgroundImage = `url("${path}")`;
+    });
+
+    function showCakeImage() {
+      cakeImage.hidden = false;
+      cakeEmoji.hidden = true;
+    }
+    function showCakeEmojiFallback() {
+      cakeImage.hidden = true;
+      cakeEmoji.hidden = false;
+    }
+    cakeImage.addEventListener("load", showCakeImage);
+    cakeImage.addEventListener("error", showCakeEmojiFallback);
+    if (cakeImage.complete) {
+      if (cakeImage.naturalWidth > 0) showCakeImage();
+      else showCakeEmojiFallback();
+    }
+    bottomCharacters.addEventListener("load", () => { bottomCharacters.hidden = false; });
+    bottomCharacters.addEventListener("error", () => { bottomCharacters.hidden = true; });
+
+    // فرض فعلی: ۱۶ فریم در جدول ۴×۴ چیده شده‌اند.
+    // اگر تصویرت یک ردیف افقی ۱۶تایی است، این دو مقدار را به ۱۶ و ۱ تغییر بده.
+    // پخش رفت‌وبرگشتی، حرکت شن را پیوسته تکرار می‌کند.
+    const HOURGLASS_COLUMNS = 4;
+    const HOURGLASS_ROWS = 4;
+    const HOURGLASS_FRAME_COUNT = 16;
+    const hourglassImage = new Image();
+    hourglassImage.onload = () => {
+      hourglassSprite.textContent = "";
+      hourglassSprite.style.backgroundImage = 'url("images/hourglass-16frames.png")';
+      hourglassSprite.style.backgroundSize = `${HOURGLASS_COLUMNS * 100}% ${HOURGLASS_ROWS * 100}%`;
+      const forwardFrames = Array.from({ length: HOURGLASS_FRAME_COUNT }, (_, i) => i);
+      const reverseFrames = Array.from({ length: HOURGLASS_FRAME_COUNT - 2 }, (_, i) => HOURGLASS_FRAME_COUNT - 2 - i);
+      const frameSequence = [...forwardFrames, ...reverseFrames];
+      let frameIndex = 0;
+      const showFrame = frame => {
+        const column = frame % HOURGLASS_COLUMNS;
+        const row = Math.floor(frame / HOURGLASS_COLUMNS);
+        const x = HOURGLASS_COLUMNS === 1 ? 0 : column / (HOURGLASS_COLUMNS - 1) * 100;
+        const y = HOURGLASS_ROWS === 1 ? 0 : row / (HOURGLASS_ROWS - 1) * 100;
+        hourglassSprite.style.backgroundPosition = `${x}% ${y}%`;
+      };
+      showFrame(frameSequence[0]);
+      window.setInterval(() => {
+        frameIndex = (frameIndex + 1) % frameSequence.length;
+        showFrame(frameSequence[frameIndex]);
+      }, 90);
+    };
+    hourglassImage.onerror = () => { hourglassSprite.textContent = "⏳"; };
+    hourglassImage.src = "images/hourglass-16frames.png";
+
+    const messages = [
+      "تولدت مبارک",
+      "تولدت مبالکی گوتی موتی کوچلو",
+      "تولدت مبارک عزیزم",
+      "پیر شدنت مبارک، استخوان‌هایت مستحکم باد",
+      "🥳 پیر شدنت مبارک، به جمع بزرگسالانِ هنوز نابالغ خوش امدی (خودم پیرم)",
+      "تولدت مبارک گل من",
+      "😍😍🎂",
+      "تولدت مبارک عشق من",
+      "کمرم درد می کنه",
+      "تولدت مبارک، لطفاً در سال جدید کمتر باعث نگرانی سازمان ملل شو 🌐",
+      "😍😍🎂",
+      "تولدت مبارک بهترین",
+      "🐸 همچنان بدرخش، حتی اگه گاهی مثل لامپ سوخته چشمک می‌زنی.",
+      "بهت گفتم گوش چپم سنگین شده عین پیرمردها نمیشنوم",
+      "😍😍🎂",
+      "🎊 تولدت مبارک، موجود کمیاب و غیرقابل‌تکرار!",
+      "به افتخار روز تولد یکی از عجیب‌ترین مخلوقات دوست‌داشتنی جهان 🥳",
+      "زادروزت خجسته، ای پدیده‌ی نادر طبیعت 🦖",
+      "😍😍🎂",
+      "میدونی به داده ای که راه نادرست بدست میاد چی میگن؟ حرام داده",
+      "شمع‌ها رو فوت کن، قبل از اینکه آتش‌نشانی خبر کنیم 🚒",
+      "😍😍🎂",
+      "تولدت مبارک آرکاااا 💜"
+    ];
+
+    // ستاره‌های ریز و چشمک‌زن
+    for (let i = 0; i < 38; i++) {
+      const star = document.createElement("span");
+      star.className = "twinkle";
+      star.style.left = `${Math.random() * 100}%`;
+      star.style.top = `${Math.random() * 100}%`;
+      star.style.animationDelay = `${Math.random() * 3}s`;
+      star.style.opacity = `${.25 + Math.random() * .7}`;
+      space.appendChild(star);
+    }
+
+    // بادکنک‌های شناور؛ تعداد محدود برای اجرای روان‌تر روی موبایل
+    const balloonEmojis = ["🎈", "🎈", "💜", "🎈", "🎈", "✨"];
+    for (let i = 0; i < 9; i++) {
+      const balloon = document.createElement("span");
+      balloon.className = "balloon";
+      balloon.textContent = balloonEmojis[i % balloonEmojis.length];
+      balloon.style.left = `${4 + Math.random() * 92}%`;
+      balloon.style.animationDuration = `${17 + Math.random() * 14}s`;
+      balloon.style.animationDelay = `${-Math.random() * 26}s`;
+      balloonLayer.appendChild(balloon);
+    }
+
+    function createText() {
+      if (container.querySelectorAll(".text").length >= 22) return;
+      const item = document.createElement("div");
+      item.className = "text";
+      item.textContent = messages[Math.floor(Math.random() * messages.length)];
+      item.style.fontSize = `clamp(15px, ${3.5 + Math.random() * 1.5}vw, 24px)`;
+      item.style.animationDuration = `${8 + Math.random() * 5}s`;
+      container.appendChild(item);
+      const availableWidth = Math.max(0, container.clientWidth - item.offsetWidth - 12);
+      item.style.left = `${6 + Math.random() * availableWidth}px`;
+      window.setTimeout(() => item.remove(), 14000);
+    }
+    window.setInterval(createText, 560);
+    createText();
+
+    // شمارنده‌ی متحرک تا عدد ۱۶
+    const persianDigits = "۰۱۲۳۴۵۶۷۸۹";
+    let age = 0;
+    const ageTimer = window.setInterval(() => {
+      age++;
+      ageNumber.textContent = String(age).replace(/[0-9]/g, d => persianDigits[Number(d)]);
+      if (age >= 16) window.clearInterval(ageTimer);
+    }, 115);
+
+    function burstConfetti(amount = 90) {
+      for (let i = 0; i < amount; i++) {
+        const piece = document.createElement("span");
+        piece.className = "confetti-piece";
+        piece.style.left = `${Math.random() * 100}%`;
+        piece.style.animationDuration = `${2.2 + Math.random() * 2.6}s`;
+        piece.style.animationDelay = `${Math.random() * .35}s`;
+        piece.style.setProperty("--drift", `${-90 + Math.random() * 180}px`);
+        const picture = document.createElement("img");
+        picture.src = "images/towa-confetti.png";
+        picture.alt = "";
+        picture.draggable = false;
+        picture.onerror = () => { piece.textContent = "💜"; };
+        piece.appendChild(picture);
+        confettiLayer.appendChild(piece);
+        window.setTimeout(() => piece.remove(), 5200);
+      }
+    }
+
+    let candlesOut = false;
+    cakeButton.addEventListener("click", () => {
+      if (!candlesOut) {
+        candlesOut = true;
+        cakeEmoji.textContent = "🍰";
+        cakeImage.classList.add("cake-extinguished");
+        cakeHint.textContent = "اززوها واقعیت شوند لیت لیت 🥳🥳";
+        cakeButton.setAttribute("aria-label", "شمع‌ها خاموش شدند");
+        toast.classList.add("show");
+        burstConfetti(130);
+        window.setTimeout(() => toast.classList.remove("show"), 2600);
+      } else {
+        candlesOut = false;
+        cakeEmoji.textContent = "🎂";
+        cakeImage.classList.remove("cake-extinguished");
+        cakeHint.textContent = "یه بار دیگه شمع‌ها رو روشن کن! 🕯️";
+        cakeButton.setAttribute("aria-label", "بزن رو این بی ناموسو خاموش کن");
+      }
+    });
+
+    // ملودی بی‌کلامِ آشنای تولدت مبارک، با صدای ساخته‌شده در مرورگر
+    // صدا فقط با لمس دکمه پخش می‌شود و به فایل یا اینترنت نیاز ندارد.
+    let audioContext = null;
+    let activeOscillators = [];
+    let songPlaying = false;
+    let songTimers = [];
+
+    const noteFrequency = {
+      C4: 261.63, D4: 293.66, E4: 329.63, F4: 349.23, G4: 392.00, A4: 440.00, B4: 493.88,
+      C5: 523.25, D5: 587.33, E5: 659.25, F5: 698.46, G5: 783.99
+    };
+    const birthdayTune = [
+      ["G4", .34], ["G4", .34], ["A4", .68], ["G4", .68], ["C5", .68], ["B4", 1.25],
+      ["G4", .34], ["G4", .34], ["A4", .68], ["G4", .68], ["D5", .68], ["C5", 1.25],
+      ["G4", .34], ["G4", .34], ["G5", .68], ["E5", .68], ["C5", .68], ["B4", .68], ["A4", 1.1],
+      ["F5", .34], ["F5", .34], ["E5", .68], ["C5", .68], ["D5", .68], ["C5", 1.35]
+    ];
+
+    function stopSong() {
+      songPlaying = false;
+      songTimers.forEach(timer => window.clearTimeout(timer));
+      songTimers = [];
+      activeOscillators.forEach(osc => { try { osc.stop(); } catch (_) {} });
+      activeOscillators = [];
+      musicButton.textContent = "پخس اخنگ تولدت مبالکک 🎵";
+    }
+
+    function playSong() {
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContextClass) {
+        musicButton.textContent = "مرورگرت از پخش صدا پشتیبانی نمی‌کند";
+        return;
+      }
+      if (songPlaying) { stopSong(); return; }
+      if (!audioContext) audioContext = new AudioContextClass();
+      audioContext.resume();
+      songPlaying = true;
+      musicButton.textContent = "توقف اخنگ 😈";
+
+      const startAt = audioContext.currentTime + 0.08;
+      let cursor = startAt;
+      birthdayTune.forEach(([note, duration]) => {
+        const oscillator = audioContext.createOscillator();
+        const gain = audioContext.createGain();
+        oscillator.type = "triangle";
+        oscillator.frequency.value = noteFrequency[note];
+        gain.gain.setValueAtTime(0.0001, cursor);
+        gain.gain.exponentialRampToValueAtTime(0.13, cursor + 0.035);
+        gain.gain.setValueAtTime(0.13, cursor + Math.max(.05, duration - .07));
+        gain.gain.exponentialRampToValueAtTime(0.0001, cursor + duration);
+        oscillator.connect(gain);
+        gain.connect(audioContext.destination);
+        oscillator.start(cursor);
+        oscillator.stop(cursor + duration + .02);
+        activeOscillators.push(oscillator);
+        cursor += duration + .055;
+      });
+
+      const finishTimer = window.setTimeout(() => {
+        songPlaying = false;
+        activeOscillators = [];
+        musicButton.textContent = "دوباره پخس کن 🎵";
+      }, (cursor - startAt) * 1000 + 300);
+      songTimers.push(finishTimer);
+    }
+
+    musicButton.addEventListener("click", playSong);
+
+    // بازی کوتاه شکار کیک؛ برای لمس روی موبایل هم طراحی شده است.
+    let gameScore = 0;
+    let gameTime = 20;
+    let gameRunning = false;
+    let cakeSpawnTimer = null;
+    let gameClockTimer = null;
+    let cakeCleanupTimers = new Set();
+    const gameImages = [
+      "images/towa-game-1.png",
+      "images/towa-game-2.png",
+      "images/towa-game-3.png",
+      "images/towa-game-4.png"
+    ];
+    let nextGameImage = 0;
+
+    function toPersianDigits(value) {
+      return String(value).replace(/[0-9]/g, digit => persianDigits[Number(digit)]);
+    }
+
+    function updateGameScore() {
+      gameScoreLabel.textContent = toPersianDigits(gameScore);
+      gameTimeLabel.textContent = toPersianDigits(gameTime);
+    }
+
+    function clearGameCakes() {
+      gameArena.querySelectorAll(".falling-cake").forEach(cake => cake.remove());
+      cakeCleanupTimers.forEach(timer => window.clearTimeout(timer));
+      cakeCleanupTimers.clear();
+    }
+
+    function openGame() {
+      gameOverlay.hidden = false;
+      gameDescription.textContent = "توی لک تریلیون خرلیون ویسلیون کثکشکار کن😈😈";
+      gameFootnote.textContent = "بزن رو کیکا، امتیاز جمع کن😈";
+      startGameButton.hidden = false;
+      startGameButton.textContent = "دکمه بی ناموسی";
+      gameScore = 0;
+      gameTime = 20;
+      updateGameScore();
+    }
+
+    function closeGame() {
+      stopCakeGame();
+      gameOverlay.hidden = true;
+    }
+
+    function spawnCake() {
+      if (!gameRunning) return;
+      const cake = document.createElement("button");
+      cake.type = "button";
+      cake.className = "falling-cake";
+      const gamePicture = document.createElement("img");
+      gamePicture.src = gameImages[nextGameImage % gameImages.length];
+      nextGameImage++;
+      gamePicture.alt = "";
+      gamePicture.draggable = false;
+      gamePicture.onerror = () => { cake.textContent = "💜"; };
+      cake.appendChild(gamePicture);
+      cake.setAttribute("aria-label", "گرفتن تصویر برای امتیاز");
+      const maxLeft = Math.max(8, gameArena.clientWidth - 62);
+      cake.style.left = `${8 + Math.random() * (maxLeft - 8)}px`;
+      cake.style.setProperty("--fall-duration", `${2.15 + Math.random() * .85}s`);
+      cake.addEventListener("click", () => {
+        if (!gameRunning || cake.dataset.caught === "yes") return;
+        cake.dataset.caught = "yes";
+        gameScore++;
+        updateGameScore();
+        cake.textContent = "✨";
+        cake.style.animationPlayState = "paused";
+        cake.style.transform = "scale(1.45)";
+        cake.style.opacity = "0";
+        cake.style.transition = "opacity .18s, transform .18s";
+        window.setTimeout(() => cake.remove(), 190);
+      }, { once: true });
+      gameArena.appendChild(cake);
+      const cleanup = window.setTimeout(() => {
+        cake.remove();
+        cakeCleanupTimers.delete(cleanup);
+      }, 3300);
+      cakeCleanupTimers.add(cleanup);
+    }
+
+    function stopCakeGame() {
+      gameRunning = false;
+      if (cakeSpawnTimer !== null) window.clearInterval(cakeSpawnTimer);
+      if (gameClockTimer !== null) window.clearInterval(gameClockTimer);
+      cakeSpawnTimer = null;
+      gameClockTimer = null;
+      clearGameCakes();
+    }
+
+    function finishCakeGame() {
+      stopCakeGame();
+      gameDescription.textContent = `تموم شد! ${toPersianDigits(gameScore)} تا کیک گرفتی! 🎂`;
+      gameFootnote.textContent = gameScore >= 15
+        ? "وااای! استاد کیک‌گیری هستی آرکا! 🏆💜"
+        : "یه دور دیگه بازی کن و رکوردتو ببر بالا! 💜";
+      startGameButton.hidden = false;
+      startGameButton.textContent = "یه دور دیگه، دکمه بی ناموسی";
+      burstConfetti(55);
+    }
+
+    function startCakeGame() {
+      stopCakeGame();
+      gameScore = 0;
+      gameTime = 20;
+      updateGameScore();
+      gameRunning = true;
+      gameDescription.textContent = "بزن رو کیکا و نذار فرار کنن😈😈";
+      gameFootnote.textContent = "بزن بریم کثکشکار😈";
+      startGameButton.hidden = true;
+      spawnCake();
+      cakeSpawnTimer = window.setInterval(spawnCake, 720);
+      gameClockTimer = window.setInterval(() => {
+        gameTime--;
+        updateGameScore();
+        if (gameTime <= 0) finishCakeGame();
+      }, 1000);
+    }
+
+    openGameButton.addEventListener("click", openGame);
+    startGameButton.addEventListener("click", startCakeGame);
+    closeGameButton.addEventListener("click", closeGame);
+    gameOverlay.addEventListener("click", event => {
+      if (event.target === gameOverlay) closeGame();
+    });
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape" && !gameOverlay.hidden) closeGame();
+    });
+  </script>
+</body>
+</html>
